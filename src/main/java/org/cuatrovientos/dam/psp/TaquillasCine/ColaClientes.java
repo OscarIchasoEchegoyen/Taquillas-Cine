@@ -6,71 +6,69 @@ import java.util.concurrent.Semaphore;
 
 public class ColaClientes {
 
-    private String nombre;
+	private String nombre;
 
-    private List<Cliente> clientesRecibidos;
-    private List<Cliente> clientesEncolados;
-    private List<Cliente> clientesAtendidos;
+	private List<Cliente> clientesRecibidos;
+	private List<Cliente> clientesEncolados;
+	private List<Cliente> clientesAtendidos;
 
-    private Semaphore semaforoCola = new Semaphore(1);
+	private Semaphore semaforoCola = new Semaphore(1);
 
-    public ColaClientes(String nombre) {
-        this.nombre = nombre;
-        this.clientesRecibidos = new ArrayList<>();
-        this.clientesEncolados = new ArrayList<>();
-        this.clientesAtendidos = new ArrayList<>();
-    }
+	public ColaClientes(String nombre) {
+		this.nombre = nombre;
+		this.clientesRecibidos = new ArrayList<>();
+		this.clientesEncolados = new ArrayList<>();
+		this.clientesAtendidos = new ArrayList<>();
+	}
 
-    public void agregarCliente(Cliente cliente) throws InterruptedException {
+	public void agregarCliente(Cliente cliente) throws InterruptedException {
 
-        semaforoCola.acquire();
+		semaforoCola.acquire();
 
-        try {
-            clientesRecibidos.add(cliente);
-            clientesEncolados.add(cliente);
-        } finally {
-            semaforoCola.release();
-        }
-    }
+		try {
+			clientesRecibidos.add(cliente);
+			clientesEncolados.add(cliente);
+		} finally {
+			semaforoCola.release();
+		}
+	}
 
-    public Cliente recuperarSiguienteCliente() throws InterruptedException {
+	public Cliente recuperarSiguienteCliente() throws InterruptedException {
 
-        Cliente cliente = null;
+		Cliente cliente = null;
 
-        semaforoCola.acquire();
+		semaforoCola.acquire();
 
-        try {
+		try {
 
-            if (!clientesEncolados.isEmpty()) {
+			if (!clientesEncolados.isEmpty()) {
 
-                cliente = clientesEncolados.remove(0);
-            }
+				cliente = clientesEncolados.remove(0);
+			}
 
-        } finally {
-            semaforoCola.release();
-        }
+		} finally {
+			semaforoCola.release();
+		}
 
-        return cliente;
-    }
+		return cliente;
+	}
 
-    public void finalizarAtencion(Cliente cliente) throws InterruptedException {
+	public void finalizarAtencion(Cliente cliente) throws InterruptedException {
 
-        semaforoCola.acquire();
+		semaforoCola.acquire();
 
-        try {
-            clientesAtendidos.add(cliente);
-        } finally {
-            semaforoCola.release();
-        }
-    }
+		try {
+			clientesAtendidos.add(cliente);
+		} finally {
+			semaforoCola.release();
+		}
+	}
 
-    @Override
-    public String toString() {
+	@Override
+	public String toString() {
 
-        return "ColaClientes [nombre=" + nombre
-                + ", clientesRecibidos=" + clientesRecibidos.size()
-                + ", clientesEncolados=" + clientesEncolados.size()
-                + ", clientesAtendidos=" + clientesAtendidos.size()
-                + "]";
-    }
+		return "ColaClientes [nombre=" + nombre + ", clientesRecibidos=" + clientesRecibidos.size()
+				+ ", clientesEncolados=" + clientesEncolados.size() + ", clientesAtendidos=" + clientesAtendidos.size()
+				+ "]";
+	}
 }

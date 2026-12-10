@@ -2,19 +2,18 @@ package org.cuatrovientos.dam.psp.TaquillasCine;
 
 public class Cliente {
 
-    private int numeroCliente;
+	private int numeroCliente;
 
-    public Cliente(int numeroCliente) {
-        this.numeroCliente = numeroCliente;
-    }
+	public Cliente(int numeroCliente) {
+		this.numeroCliente = numeroCliente;
+	}
 
-    public int getNumeroCliente() {
-        return numeroCliente;
-    }
+	public int getNumeroCliente() {
+		return numeroCliente;
+	}
 
-    @Override
-    public String toString() {
-        return "Cliente [numeroCliente=" + numeroCliente + "]";
-    }
+	@Override
+	public String toString() {
+		return "Cliente [numeroCliente=" + numeroCliente + "]";
+	}
 }
-
